@@ -31,7 +31,7 @@
   --family-number: Arial, sans-serif;
   --regular: 400;
   --medium: 500;
-  --bold: 650;
+  --bold: 700;
   --title-size: 1.625rem;
   --type-title: var(--bold) var(--title-size)/1.4 var(--family-ui);
   --type-heading: var(--bold) 1.125rem/1.5 var(--family-ui);
@@ -91,6 +91,7 @@
 }
 
 * { box-sizing: border-box; }
+html { touch-action: manipulation; }
 body {
   margin: auto;
   width: min(calc(100% - 2 * var(--page-inset)), 85rem);
