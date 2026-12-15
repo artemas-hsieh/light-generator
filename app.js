@@ -164,8 +164,58 @@ $('#full').onclick = () => {
   $('#full').setAttribute('aria-label',large?'關閉預覽':'放大預覽')
 }
 document.onkeydown = e => {
-  if(e.key==='Escape' && $('.large')) $('#full').click()
+  if(e.key==='Escape' && $('.large') && !$('#manual-copy').open) $('#full').click()
 }
+
+async function clipboardPNG(){
+  const svg = $('#art svg').cloneNode(true)
+  const {width,height} = svg.viewBox.baseVal
+  const scale = 1600/Math.max(width,height)
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.round(width*scale)
+  canvas.height = Math.round(height*scale)
+  svg.setAttribute('width',canvas.width)
+  svg.setAttribute('height',canvas.height)
+  const image = new Image()
+  image.src = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.outerHTML)
+  await image.decode()
+  canvas.getContext('2d').drawImage(image,0,0)
+  return new Promise((resolve,reject)=>{
+    canvas.toBlob(blob=>blob ? resolve(blob) : reject(new Error('PNG encoding failed')),'image/png')
+  })
+}
+
+const manualCopy = $('#manual-copy')
+const copyImage = $('#manual-copy img')
+manualCopy.onclose = () => {
+  URL.revokeObjectURL(copyImage.src)
+  copyImage.removeAttribute('src')
+}
+let copyTimer
+$('#copy').onclick = async () => {
+  const label = $('#copy span')
+  clearTimeout(copyTimer)
+  $('#copy').disabled = true
+  label.textContent = '複製中…'
+  const png = clipboardPNG()
+  try {
+    // Safari requires write() during the tap, before PNG encoding finishes.
+    await navigator.clipboard.write([new ClipboardItem({'image/png':png})])
+    label.textContent = '已複製'
+  } catch {
+    try {
+      copyImage.src = URL.createObjectURL(await png)
+      manualCopy.showModal()
+      label.textContent = '複製圖片'
+    } catch {
+      label.textContent = '請再試一次'
+    }
+  } finally {
+    $('#copy').disabled = false
+    copyTimer = setTimeout(()=>{ label.textContent = '複製圖片' },2000)
+  }
+}
+
 // Encode strips instead of allocating a poster-sized canvas on the device.
 const crcTable = Uint32Array.from({length:256},(_,value)=>{
   for(let bit=0;bit<8;bit++) value = (value>>>1) ^ ((value&1) ? 0xedb88320 : 0)

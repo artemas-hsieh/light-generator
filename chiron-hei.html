@@ -5,7 +5,7 @@
 <title>小生物製造所｜全昭源黑體</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chiron-go-round-tc-webfont@1.0.11/css/vf.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chiron-hei-hk-webfont@2.6.9/css/vf.css">
-<link rel="stylesheet" href="style.css?v=20261215-5">
+<link rel="stylesheet" href="style.css?v=20261215-6">
 <style>
   :root {
     --family-ui: "Chiron Hei HK", "Chiron Hei HK WS", sans-serif;
@@ -30,6 +30,7 @@
 <main>
   <section class="stage" aria-label="即時預覽">
     <span class="live">即時預覽</span>
+    <button id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2"/></svg><span aria-live="polite">複製圖片</span></button>
     <button id="full" aria-label="放大預覽"><svg><use href="#expand"/></svg></button>
     <div id="art" role="img"></div>
     <div class="zoom">
@@ -79,6 +80,11 @@
     </div>
   </aside>
 </main>
-<script src="app.js"></script>
+<dialog id="manual-copy" aria-labelledby="copy-help">
+  <p id="copy-help">無法直接複製，請長按圖片或按右鍵複製。</p>
+  <img alt="小生物透明 PNG">
+  <form method="dialog"><button>關閉</button></form>
+</dialog>
+<script src="app.js?v=20261215-6"></script>
 </body>
 </html>
