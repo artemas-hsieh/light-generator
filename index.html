@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小生物製造所</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261215-1">
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="dice" viewBox="0 0 24 24"><g transform="rotate(-15 12 12)"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path stroke-width="3" d="M8 8h.1M16 16h.1M12 12h.1M8 16h.1M16 8h.1"/></g></symbol>
@@ -18,7 +18,6 @@
 </svg>
 <header>
   <h1><svg viewBox="0 0 56 52" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="5" d="M28 14Q43 -7 40 15Q59 6 44 22Q65 28 43 30Q57 49 36 37Q38 58 26 39Q10 56 17 35Q-4 43 12 28Q-7 18 15 21Q5 2 23 15Q26 -9 28 14Z"/><g stroke="white" stroke-linecap="round" stroke-width="3.6"><path d="M21 23v1m12-2v1"/><path d="M23 30q5 5 10-1" fill="none" stroke-width="2.2"/></g></svg>小生物製造所</h1>
-  <button id="random"><svg><use href="#dice"/></svg>隨機配色</button>
 </header>
 <main>
   <section class="stage" aria-label="即時預覽">
@@ -41,9 +40,11 @@
       <label class="slider direction">旋轉角度<input type="range" id="angle" min="-180" max="180" value="0"><output for="angle"></output></label>
     </section>
     <section>
-      <span id="lightness-note" role="status" aria-atomic="true"></span>
-      <h2><svg><use href="#palette"/></svg>漸層配色</h2>
-      <div id="gradient"></div>
+      <div class="palette-heading">
+        <h2><svg><use href="#palette"/></svg>幫牠配色</h2>
+        <button id="random"><svg><use href="#dice"/></svg>隨機配色</button>
+      </div>
+      <div id="gradient"><span id="lightness-note" role="status" aria-atomic="true"></span></div>
       <div class="colors">
         <label><input type="color" id="head" aria-label="頭部顏色"><i></i><span>頭部<output for="head"></output></span></label>
         <button id="exchange" aria-label="對調頭尾顏色"><svg><use href="#swap"/></svg></button>
@@ -51,7 +52,7 @@
       </div>
     </section>
     <section>
-      <h2><svg><use href="#smile"/></svg>表情微調</h2>
+      <h2><svg><use href="#smile"/></svg>給牠一些情緒</h2>
       <label class="slider">眼距<input type="range" id="eyes" min="-10" max="10" value="0"><output for="eyes"></output></label>
       <label class="slider">嘴角起伏<input type="range" id="mouth" min="-10" max="10" value="0"><output for="mouth"></output></label>
     </section>
